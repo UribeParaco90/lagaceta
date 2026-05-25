@@ -56,6 +56,8 @@ $datos_periodista = $stmt_foto->fetch();
     </div>
     <div style="display:flex;gap:.5rem">
         <a href="editor.php" class="btn btn-primary btn-sm">+ Nuevo artículo</a>
+        <a href="perfil.php" class="btn btn-sm"
+           style="border-color:#5a4030;color:#c8a97a;background:transparent">Mi Perfil</a>
         <a href="<?= $base ?>/index.php" class="btn btn-sm"
            style="border-color:#5a4030;color:#c8a97a;background:transparent">← Portada</a>
         <a href="<?= $base ?>/logout.php" class="btn btn-sm"

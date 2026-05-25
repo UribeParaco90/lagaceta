@@ -39,6 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $titulo_pagina = 'Iniciar sesión';
+$base = base_url();
 include __DIR__ . '/partials/header.php';
 ?>
 

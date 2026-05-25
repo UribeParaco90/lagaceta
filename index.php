@@ -29,6 +29,7 @@ $stmt->execute($params);
 $articulos = $stmt->fetchAll();
 
 $titulo_pagina = $cat_activa ?: 'Portada';
+$base = base_url();
 include __DIR__ . '/partials/header.php';
 ?>
 

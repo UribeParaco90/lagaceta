@@ -58,14 +58,20 @@ function requerir_periodista(): void {
 function base_url(): string {
     $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
     $host     = $_SERVER['HTTP_HOST'] ?? 'localhost';
-    $script   = dirname($_SERVER['SCRIPT_NAME']);
-    $parts    = explode('/', trim($script, '/'));
-    $base     = '';
-    foreach ($parts as $part) {
-        if ($part === 'admin' || $part === 'journalist') break;
-        if ($part !== '') $base .= '/' . $part;
+    $script   = $_SERVER['SCRIPT_NAME'] ?? '';
+    
+    // Extrae solo la parte del directorio (sin el archivo)
+    $script_dir = dirname($script);
+    $path_parts = array_filter(explode('/', $script_dir));
+    
+    $base_dir = '';
+    foreach ($path_parts as $part) {
+        if (!in_array($part, ['admin', 'journalist'], true)) {
+            $base_dir .= '/' . $part;
+        }
     }
-    return $protocol . '://' . $host . $base;
+    
+    return $protocol . '://' . $host . $base_dir;
 }
 
 function e(string $str): string {
